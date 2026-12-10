@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { MainLayout } from './project/main-layout/main-layout';
 
 @Component({
-  imports: [RouterOutlet, MainLayout],
+  imports: [MainLayout],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
