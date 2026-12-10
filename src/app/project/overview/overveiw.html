@@ -1,0 +1,219 @@
+<div class="container">
+  @if (isLoading()) {
+    <div class="d-grid justify-content-center">
+      <h4 class="my-2">Loading Data...</h4>
+      <div class="bg-secondary p-2 w-50 rounded-3 ms-5 d-grid justify-content-center">
+        <p-progress-spinner
+          strokeWidth="10"
+          fill="transparent"
+          animationDuration=".8s"
+          [style]="{ width: '50px', height: '50px' }"
+        />
+      </div>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger text-center rounded-4">
+      <i class="pi pi-exclamation-triangle"></i>
+      <span class="ms-2">{{ errorMessage() }}</span>
+    </div>
+  } @else if (
+    latestNews().length || topCoins().length || topCurrencies().length || cairoWeather()
+  ) {
+    <h3>Live Dashboard</h3>
+    <small class="text-secondary">Real-time data from around the world</small>
+    <div class="section-one my-3">
+      <div class="card">
+        @if (swap()) {
+          <div class="head">
+            <div>
+              <img [src]="USD()?.flagUrl" alt="" />
+              <span>{{ USD()?.code }} / {{ EGP()?.code }}</span>
+            </div>
+            <button class="swap-btn" title="Swap currencies" (click)="OnSwap()">⇄</button>
+          </div>
+          <p>{{ EGP()?.rate | number: '1.2-2' }}</p>
+          <div class="footer">
+            <small>100 USD = {{ EGP()?.valueFor100 | number: '1.0-0' }} EGP</small>
+            <div>
+              <div>
+                <span class="time"
+                  ><i class="pi pi-clock"></i>
+                  {{ market.market()?.time_last_update_utc | date: 'MMM d, y' }}</span
+                >
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="head">
+            <div>
+              <img [src]="EGP()?.flagUrl" alt="" />
+              <span>{{ EGP()?.code }} / {{ USD()?.code }}</span>
+            </div>
+            <button class="swap-btn" title="Swap currencies" (click)="OnSwap()">⇆</button>
+          </div>
+          <p>{{ 1 / (EGP()?.rate || 1) | number: '1.2-2' }}</p>
+          <div class="footer">
+            <small>100 EGP = {{ 100 / (EGP()?.rate || 1) | number: '1.2-2' }} USD</small>
+            <div>
+              <span class="time"
+                ><i class="pi pi-clock"></i>
+                {{ market.market()?.time_last_update_utc | date: 'MMM d, y' }}</span
+              >
+            </div>
+          </div>
+        }
+      </div>
+      <div class="card">
+        <div class="head">
+          <div>
+            <img [src]="Bitcoin()?.image" alt="" />
+            <span class="bit-name"
+              >{{ Bitcoin()?.name }} ({{ Bitcoin()?.symbol | uppercase }})</span
+            >
+          </div>
+          <div class="icon-page">
+            <i class="pi pi-chart-line"></i>
+          </div>
+        </div>
+        <p class="">${{ Bitcoin()?.current_price | number: '1.2-2' }}</p>
+        <div class="footer">
+          <small
+            [ngClass]="{
+              top: (Bitcoin()?.price_change_percentage_24h ?? 0) >= 0,
+              down: (Bitcoin()?.price_change_percentage_24h ?? 0) < 0,
+            }"
+          >
+            {{ (Bitcoin()?.price_change_percentage_24h ?? 0) >= 0 ? '▲ ' : '▼ ' }}
+            {{ Bitcoin()?.price_change_percentage_24h | number: '1.2-2' }}%
+          </small>
+          <div>
+            <span class="time"
+              ><i class="pi pi-clock"></i> {{ Bitcoin()?.last_updated | date: 'MMM d, y' }}</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        @if (cairoWeather(); as weather) {
+          <div class="head">
+            <div>
+              <img
+                [src]="'https:' + weather.current.condition.icon"
+                [alt]="weather.current.condition.text"
+              />
+              <span class="w-name">{{ weather.location.name }}_{{ weather.location.country }}</span>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between">
+            <div>
+              <h1 class="temp">{{ weather.current.temp_c }}°C</h1>
+              <small>{{ weather.current.condition.text }}</small>
+            </div>
+            <img
+              class="weather-icon-lg"
+              [src]="'https:' + weather.current.condition.icon"
+              [alt]="weather.current.condition.text"
+            />
+          </div>
+          <div class="footer">
+            <div class="weather-summary">
+              <span>Feels Like: {{ weather.current.feelslike_c }}°C</span> |
+              <span>Humidity: {{ weather.current.humidity }}%</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="section-two mb-3">
+      <div class="crypto-table">
+        <div class="table-head">
+          <h5>Top Cryptocurrencies</h5>
+          <a routerLink="/Crypto">Veiw All<i class="pi pi-arrow-up-right"></i> </a>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <tbody>
+              @for (coin of topCoins(); track coin.id) {
+                <tr>
+                  <td>
+                    <div class="coin-info">
+                      <img [src]="coin.image" [alt]="coin.name" />
+                      <div>
+                        <strong
+                          >{{ coin.name }} <small>({{ coin.symbol | uppercase }})</small></strong
+                        >
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <p class="price">${{ coin.current_price | number: '1.2-2' }}</p>
+                  </td>
+                  <td>
+                    <span
+                      [ngClass]="{
+                        top: coin.price_change_percentage_24h >= 0,
+                        down: coin.price_change_percentage_24h < 0,
+                      }"
+                    >
+                      {{ coin.price_change_percentage_24h >= 0 ? '▲ ' : '▼ ' }}
+                      {{ coin.price_change_percentage_24h | number: '1.2-2' }}%
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="crypto-table">
+        <div class="table-head">
+          <h5>Key Exchange Rates</h5>
+          <a routerLink="/Markets">Veiw All <i class="pi pi-arrow-up-right"></i> </a>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <tbody>
+              @for (currency of topCurrencies(); track currency.code) {
+                <tr>
+                  <td>
+                    <div class="coin-info">
+                      <img [src]="currency.flagUrl" alt="" />
+                      <strong
+                        >{{ currency.name }} <small>({{ currency.code }})</small></strong
+                      >
+                    </div>
+                  </td>
+                  <td>
+                    <span> 1 USD = {{ currency.rate | number: '1.2-2' }}</span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="section-three mb-3">
+      <div class="table-head">
+        <h5>Latest News</h5>
+        <a routerLink="/News">
+          View All
+          <i class="pi pi-arrow-up-right"></i>
+        </a>
+      </div>
+      @for (article of latestNews(); track article.article_id) {
+        <div class="news-item">
+          <img [src]="article.image_url" class="news-img" [alt]="article.title" />
+          <div>
+            <div class="news-cate">
+              @for (category of article.category; track category) {
+                <span>{{ category }} </span>
+              }
+            </div>
+            <h3 class="news-title">{{ article.title }}</h3>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

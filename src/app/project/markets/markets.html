@@ -1,0 +1,152 @@
+<div class="container">
+  @if (isLoading()) {
+    <div class="d-grid justify-content-center">
+      <h4 class="my-2">Loading Market...</h4>
+      <div class="bg-secondary p-2 w-50 rounded-3 ms-5 d-grid justify-content-center">
+        <p-progress-spinner
+          strokeWidth="10"
+          fill="transparent"
+          animationDuration=".8s"
+          [style]="{ width: '50px', height: '50px' }"
+        />
+      </div>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger text-center rounded-4">
+      <i class="pi pi-exclamation-triangle"></i>
+      <span class="ms-2">{{ errorMessage() }}</span>
+    </div>
+  } @else if (rowData()) {
+    <div class="markets-page mb-5">
+      <div class="top-section">
+        <div class="card converter-card">
+          <div class="card-top">
+            <h2 class="card-title">Currency Converter</h2>
+            <span class="card-subtitle">Instant cross-rate calculation</span>
+          </div>
+          <div class="converter-controls">
+            <div class="field-group">
+              <label pLabel for="basic-inputnumber">Amount</label>
+              <p-inputnumber
+                [(ngModel)]="amount"
+                [showButtons]="true"
+                [min]="0"
+                inputId="basic-inputnumber"
+                style="height: 43px"
+              />
+            </div>
+            <div class="field-group">
+              <label for="fromSelect">From</label>
+              <select
+                id="fromSelect"
+                class="form-control"
+                [value]="fromCurrency()"
+                [(ngModel)]="fromCurrency"
+              >
+                @for (currency of marketService.ratesList(); track currency.code) {
+                  <option [value]="currency.code" [selected]="currency.code === fromCurrency()">
+                    {{ currency.code }} - {{ currency.name }}
+                  </option>
+                }
+              </select>
+            </div>
+            <div>
+              @if (swap()) {
+                <button
+                  type="button"
+                  class="swap-btn"
+                  title="Swap currencies"
+                  (click)="swapCurrencies()"
+                >
+                  ⇄
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="swap-btn"
+                  title="Swap currencies"
+                  (click)="swapCurrencies()"
+                >
+                  ⇆
+                </button>
+              }
+            </div>
+            <div class="field-group">
+              <label for="toSelect">To</label>
+              <select
+                id="toSelect"
+                class="form-control"
+                [value]="toCurrency()"
+                [(ngModel)]="toCurrency"
+              >
+                @for (currency of marketService.ratesList(); track currency.code) {
+                  <option [value]="currency.code" [selected]="currency.code === toCurrency()">
+                    {{ currency.code }} - {{ currency.name }}
+                  </option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="result-box">
+            @if (marketService.market()) {
+              <div class="result-value">{{ unitRate() | number: '1.2-2' }} {{ toCurrency() }}</div>
+              <div class="result-rate">
+                {{ fromCurrency() }} = {{ unitRate() | number: '1.4-4' }} {{ toCurrency() }}
+              </div>
+            } @else {
+              <div class="result-value">--</div>
+              <div class="result-rate">Loading exchange rates...</div>
+            }
+          </div>
+        </div>
+        <div class="kpi-stack">
+          <div class="card kpi-card">
+            <span class="kpi-label">Base Currency</span>
+            <div class="kpi-row">
+              <strong class="kpi-value">
+                {{ marketService.market()?.base_code ?? 'USD' }}
+              </strong>
+              <span class="blue-pill">Active Base</span>
+            </div>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label">Available Currencies</span>
+            <div class="kpi-row">
+              <strong class="kpi-value">
+                {{ marketService.ratesList().length || '--' }}
+              </strong>
+              @if (marketService.market(); as marketData) {
+                <span class="gray-pill">
+                  Updated: {{ marketData.time_last_update_utc | date: 'mediumDate' }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="table-toolbar mb-2 px-2 "
+    >
+      <h4>Exchange Rates (vs USD) :</h4>
+      <p-iconfield>
+        <p-inputicon class="pi pi-search" />
+        <input pInputText type="text" placeholder="Search coins..." [(ngModel)]="searchText" />
+      </p-iconfield>
+    </div>
+    <div class="table-card">
+      <div class="grid-wrapper">
+        <ag-grid-angular
+          class="ag-theme-quartz rounded-5"
+          style="width: 100%; height: 580px"
+          [rowData]="rowData()"
+          [columnDefs]="columnDefs"
+          [defaultColDef]="defaultColDef"
+          [quickFilterText]="searchText()"
+          [pagination]="true"
+          [paginationPageSize]="15"
+        />
+      </div>
+    </div>
+  }
+</div>

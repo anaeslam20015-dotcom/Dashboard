@@ -1,0 +1,222 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  min-width: 0;
+}
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.controls p {
+  color: #7a7a7a;
+}
+.controls input {
+  width: 260px;
+  max-width: 100%;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.controls input:hover {
+  border-color: #b4b5b6;
+}
+.controls input:focus {
+  border-color: #2b68b8;
+}
+.card {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: auto;
+  padding: 0;
+  overflow: hidden;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 0px 2px 1px rgb(157, 156, 156);
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-6px);
+}
+.news-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 10px;
+}
+.source {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.source_NI {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.source_NI img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  border-radius: 50%;
+  padding: 2px;
+  border: 1px solid rgb(173, 171, 171);
+}
+.source_NI p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgb(39, 81, 233);
+}
+.news-data {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgb(135, 135, 137);
+}
+.news-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+  min-height: 2.8em;
+}
+.news-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 24px;
+  min-height: 72px;
+  margin-bottom: 15px;
+}
+.local {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-top: 1px solid rgb(159, 156, 156);
+}
+.local a {
+  background-color: #dddada;
+  color: rgb(39, 81, 233);
+  padding: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.local a:hover {
+  text-decoration: underline;
+}
+.local p {
+  font-size: 17px;
+  font-weight: 400;
+  color: rgb(135, 135, 137);
+}
+.news-cate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.news-cate span {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 4px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.pills {
+  display: flex;
+  gap: 8px;
+  margin: 5px;
+}
+.pills button {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 18px;
+  background: white;
+  color: black;
+  border: 1px solid rgb(188, 187, 187);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pills button:hover {
+  transform: translateY(-2px);
+  border: 1px solid rgb(94, 114, 152);
+}
+button.active {
+  background-color: #2563eb !important;
+  color: rgb(255, 254, 254) !important;
+}
+.show-more {
+  display: block;
+  margin: 25px auto;
+  padding: 10px 30px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.1s ease;
+}
+.show-more:hover {
+  background: #0f44e0 !important;
+  transform: translateY(-4px);
+}
+
+@media (max-width: 992px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+  .news-image {
+    height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+  .controls input {
+    width: 100%;
+  }
+  .pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 5px;
+  }
+  .pills button {
+    flex-shrink: 0;
+  }
+  .card {
+    max-width: 100%;
+  }
+  .news-image {
+    height: 200px;
+  }
+  .local p {
+    font-size: 13px;
+  }
+}

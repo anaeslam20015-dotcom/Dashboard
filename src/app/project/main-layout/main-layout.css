@@ -1,0 +1,151 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  width: 180px;
+  height: 100vh;
+  background: #162238;
+  padding: 25px 15px;
+  color: white;
+  transition: transform 0.3s ease;
+}
+.logo {
+  padding: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgb(120, 118, 118);
+}
+.logo h4 {
+  font-size: 22px;
+  font-weight: bold;
+}
+nav li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+nav li {
+  margin-bottom: 4px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: #a5a5bb;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+nav a:hover {
+  background: #34455d;
+  color: white;
+  cursor: pointer;
+  transform: scale(1.04);
+}
+nav a.active {
+  background: #2c7bea;
+  color: white;
+}
+nav i {
+  font-size: 20px;
+}
+.layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+.content {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px;
+  margin-left: 190px;
+}
+
+.menu-btn,
+.close-btn,
+.overlay {
+  display: none;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 75px;
+    padding: 25px 10px;
+  }
+  .logo h4 {
+    display: none;
+  }
+  nav a {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+  nav a span {
+    display: none;
+  }
+  .content {
+    margin-left: 75px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .sidebar {
+    width: 240px;
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .logo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo h4 {
+    display: block;
+    font-size: 22px;
+  }
+  nav a {
+    justify-content: flex-start;
+    padding: 10px 15px;
+  }
+  nav a span {
+    display: inline;
+  }
+  .close-btn {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+  }
+  .content {
+    margin-left: 0;
+    padding: 15px;
+    width: 100%;
+  }
+  .menu-btn {
+    display: block;
+    background: #162238;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .overlay.show {
+    display: block;
+  }
+}

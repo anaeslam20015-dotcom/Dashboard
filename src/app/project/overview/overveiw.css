@@ -1,0 +1,341 @@
+.section-one {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.card {
+  display: grid;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: rgb(255, 255, 255);
+  box-shadow: 0px 0px 2px 0px rgb(210, 210, 210);
+  gap: 10px;
+  transition: 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 0px 2px 1px rgb(187, 186, 186);
+}
+.card .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card .head img {
+  width: 35px;
+  height: 35px;
+  font-size: 16px;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+.card .head span {
+  font-size: 18px;
+  font-weight: 700;
+}
+.card p {
+  display: block;
+  font-size: 35px;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+}
+.swap-btn {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: #2b68b8;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+}
+.swap-btn:hover {
+  background-color: #d8dcf0;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.card small,
+.card .time {
+  color: #a5a6a5;
+}
+.icon-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #eff6ff;
+  color: #2b68b8;
+}
+.top {
+  color: #059669 !important;
+  font-weight: 600;
+  width: 90px;
+  text-align: center;
+}
+.down {
+  color: #f71a1a !important;
+  font-weight: 600;
+  width: 90px;
+  text-align: center;
+}
+.card:nth-child(1) {
+  background: #f4f8ff;
+}
+.card:nth-child(2) {
+  background: #f0fdf4;
+  .bit-name {
+    color: #15803d;
+  }
+}
+.card:nth-child(3) {
+  background: #fffbeb;
+  .w-name,
+  .temp {
+    color: #925627;
+  }
+}
+
+/* section-two */
+.section-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+/* crypto-table */
+.crypto-table {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 2px 0px rgb(210, 210, 210);
+  transition: 0.3s ease;
+}
+.crypto-table:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 0px 2px 1px rgb(187, 186, 186);
+}
+.table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.table-head h5 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #3c3c3c;
+  margin: 0;
+}
+.table-head a {
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: #3b82f6;
+}
+.table-head a:hover {
+  color: #7aa9f9;
+}
+.coin-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.coin-info img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.coin-info strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.coin-info small {
+  color: #999;
+  font-size: 12px;
+  font-weight: 400;
+}
+.price {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+}
+.crypto-table td {
+  padding: 13px 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.crypto-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* section-three */
+.section-three {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 3px #d2d2d2;
+}
+.news-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 10px;
+  border-radius: 12px;
+  border-bottom: 1px solid #d0cccc;
+  transition: 0.2s ease;
+}
+.news-item:hover {
+  background-color: #d0cccc;
+  scale: calc(1.02);
+}
+.news-img {
+  width: 150px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.news-cate {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.news-cate span {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.news-title {
+  color: #5e5e5e;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 992px) {
+  /* Section One */
+  .section-one {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* Section Two */
+  .section-two {
+    grid-template-columns: 1fr;
+  }
+  /* Section Three */
+  .news-img {
+    width: 130px;
+    height: 100px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Section One */
+  .section-one {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .card {
+    padding: 15px;
+  }
+  .card p {
+    font-size: 28px;
+  }
+  .card .head span {
+    font-size: 15px;
+  }
+  .footer {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  /* Section Two */
+  .section-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .crypto-table {
+    padding: 12px;
+    min-width: 0;
+  }
+  .table-head h5 {
+    font-size: 16px;
+  }
+  .table-head a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .crypto-table .table-responsive {
+    overflow-x: auto;
+  }
+  .crypto-table td {
+    padding: 10px 5px;
+    font-size: 12px;
+  }
+  .coin-info {
+    gap: 6px;
+  }
+  .coin-info img {
+    width: 28px;
+    height: 28px;
+  }
+  .coin-info strong {
+    font-size: 12px;
+  }
+  .price {
+    font-size: 12px;
+  }
+  /* Section Three */
+  .section-three {
+    padding: 15px;
+    gap: 10px;
+  }
+  .news-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px 5px;
+  }
+  .news-img {
+    width: 100%;
+    height: 180px;
+  }
+  .news-title {
+    font-size: 15px;
+  }
+  .news-cate {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card .head span {
+    font-size: 13px;
+  }
+  .card p {
+    font-size: 24px;
+  }
+  .crypto-table {
+    padding: 8px;
+  }
+  .table-head h5 {
+    font-size: 14px;
+  }
+  .news-img {
+    height: 150px;
+  }
+}

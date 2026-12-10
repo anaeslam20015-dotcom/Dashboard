@@ -1,0 +1,97 @@
+<div class="container">
+  <div class="controls">
+    <div>
+      <h3>Latest News</h3>
+      <p>Stay informed with the latest news and updates from around the world.</p>
+    </div>
+    <p-iconfield>
+      <p-inputicon class="pi pi-search" />
+      <input pInputText type="text" placeholder="Search news..." [(ngModel)]="searchText" />
+    </p-iconfield>
+  </div>
+  <div class="pills mb-4">
+    @for (item of quickNews; track item) {
+      <button (click)="loadNews(item.value)" [class.active]="selectedNews === item.value">
+        {{ item.label }}
+      </button>
+    }
+  </div>
+  @if (isLoading()) {
+    <div class="d-grid justify-content-center">
+      <h4 class="my-2">Loading News...</h4>
+      <div class="bg-secondary p-2 w-50 rounded-3 ms-5 d-grid justify-content-center">
+        <p-progress-spinner
+          strokeWidth="10"
+          fill="transparent"
+          animationDuration=".8s"
+          [style]="{ width: '50px', height: '50px' }"
+        />
+      </div>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger text-center rounded-4">
+      <i class="pi pi-exclamation-triangle"></i>
+      <span class="ms-2">{{ errorMessage() }}</span>
+    </div>
+  } @else if (newsService) {
+    <div>
+      <div class="cards mb-3">
+        @for (item of filteredNews(); track item.article_id) {
+          <div class="card">
+            <img [src]="item.image_url" alt="" class="news-image" />
+            <div class="source px-3">
+              <div class="source_NI">
+                <img [src]="item.source_icon" alt="" class="" />
+                <p>{{ item.source_name }}</p>
+              </div>
+              <span class="news-data">{{ item.pubDate | date }}</span>
+            </div>
+            <h3 class="news-title px-3">{{ item.title }}</h3>
+            <p class="news-description px-3">{{ item.description }}</p>
+            <div class="local px-3">
+              <a [href]="item.link" target="_blank"> Read Full Article <i class="pi pi-arrow-up-right"></i></a>
+              <div class="news-cate">
+                @for (category of item.category; track category) {
+                  <span>{{ category }} </span>
+                }
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <div class="d-flex justify-content-center align-items-center w-100">
+            <div class="alert alert-danger d-block w-100 text-center rounded-4">
+              <i class="pi pi-exclamation-triangle"></i>
+              <div class="empty-state">
+                <h4>No News Found</h4>
+                <p>
+                  We couldn't find any news matching your search. Try another keyword or select a
+                  different category.
+                </p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+      <div>
+        @if (filteredNews().length > 0) {
+          <div class="text-center">
+            <button
+              pButton
+              [disabled]="btnLoading()"
+              (click)="loadMore(); load()"
+              class="show-more"
+            >
+              @if (btnLoading()) {
+                <i class="pi pi-spinner pi-spin"></i>
+                Loading...
+              } @else {
+                Show More
+              }
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+  <div></div>
+</div>

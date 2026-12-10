@@ -1,0 +1,114 @@
+<div class="container">
+  <div class="controls">
+    <div>
+      <h3>Weather Forecast</h3>
+      <p>Stay updated with real-time weather from around the world.</p>
+    </div>
+    <p-iconfield>
+      <p-inputicon class="pi pi-search" />
+      <input
+        pInputText
+        type="text"
+        placeholder="Search city..."
+        #cityInput
+        (keyup.enter)="loadWeather(cityInput.value)"
+      />
+    </p-iconfield>
+  </div>
+
+  @if (isLoading()) {
+    <div class="d-grid justify-content-center">
+      <h4 class="my-2">Loading Weather...</h4>
+      <div class="bg-secondary p-2 w-50 rounded-3 ms-5 d-grid justify-content-center">
+        <p-progress-spinner
+          strokeWidth="10"
+          fill="transparent"
+          animationDuration=".8s"
+          [style]="{ width: '50px', height: '50px' }"
+        />
+      </div>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="alert alert-danger text-center rounded-4">
+      <i class="pi pi-exclamation-triangle"></i>
+      <span class="ms-2">{{ errorMessage() }}</span>
+    </div>
+  } @else if (weatherData) {
+    <div class="pills mt-4">
+      @for (city of quickCities; track city) {
+        <button (click)="loadWeather(city)" [class.active]="selectedCity === city">
+          {{ city }}
+        </button>
+      }
+    </div>
+    <div class="all-card my-5">
+      <div class="hero-card">
+        <h2>
+          <i class="pi pi-map-marker"></i>{{ weatherData.location.name }} , {{ weatherData.location.country }}
+        </h2>
+        <div class="d-flex">
+          <img
+            [src]="'https:' + weatherData.current.condition.icon"
+            [alt]="weatherData.current.condition.text"
+          />
+          <div>
+            <h1>{{ weatherData.current.temp_c }}°C</h1>
+            <p>{{ weatherData.current.condition.text }}</p>
+          </div>
+        </div>
+        <div class="weather-summary">
+          <span>Feels Like: {{ weatherData.current.feelslike_c }}°C</span>
+          <span>Humidity: {{ weatherData.current.humidity }}%</span>
+          <span>Wind: {{ weatherData.current.wind_kph }} km/h</span>
+        </div>
+      </div>
+      <div class="details">
+        <div class="detail-item">
+          <img src="/images/humidity (1).png" alt="" />
+          <span>Feels Like</span>
+          <h3>{{ weatherData.current.feelslike_c }}°C</h3>
+        </div>
+        <div class="detail-item">
+          <img src="/images/humidity.png" alt="" />
+          <span>Humidity</span>
+          <h3>{{ weatherData.current.humidity }}%</h3>
+        </div>
+        <div class="detail-item">
+          <img src="/images/wind.png" alt="" />
+          <div>
+            <span>Wind Speed</span>
+            <h3>{{ weatherData.current.wind_kph }} km/h</h3>
+          </div>
+        </div>
+        <div class="detail-item">
+          <img src="/images/sun.png" alt="" />
+          <span>UV Index</span>
+          <h3>{{ weatherData.current.uv }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="hourly">
+      <h3>Hourly Forecast</h3>
+      <div class="hours-list">
+        @for (item of weatherData.forecast.forecastday[0].hour | slice: 12 : 20; track item.time) {
+          <div class="hour-box">
+            <span>{{ item.time | date: 'HH:mm' }}</span>
+            <img [src]="'https:' + item.condition.icon" alt="icon" />
+            <strong>{{ item.temp_c }}°C</strong>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="daily">
+      <h3>3-Day Forecast</h3>
+      @for (day of weatherData.forecast.forecastday; track day.date) {
+        <div class="day-row">
+          <span>{{ day.date | date: 'EEE' }}</span>
+          <img [src]="'https:' + day.day.condition.icon" alt="icon" />
+          <span>{{ day.day.condition.text }}</span>
+          <span>{{ day.day.mintemp_c }}°C / {{ day.day.maxtemp_c }}°C</span>
+        </div>
+      }
+    </div>
+  }
+</div>

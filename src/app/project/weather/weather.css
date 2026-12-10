@@ -1,0 +1,365 @@
+* {
+  box-sizing: border-box;
+}
+.container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0 15px;
+  overflow-x: hidden;
+}
+.controls,
+.all-card,
+.details,
+.hourly,
+.daily {
+  min-width: 0;
+  max-width: 100%;
+}
+/* controls */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.controls p {
+  color: #7a7a7a;
+}
+.controls input {
+  width: 260px;
+  max-width: 100%;
+  height: 38px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+.controls input:hover {
+  border-color: #b4b5b6;
+}
+.controls input:focus {
+  border-color: #2b68b8;
+}
+
+/* pills */
+.pills {
+  display: flex;
+  gap: 8px;
+  margin: 5px;
+}
+.pills button {
+  padding: 5px 14px;
+  border: none;
+  border-radius: 18px;
+  background: white;
+  color: black;
+  border: 1px solid rgb(188, 187, 187);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pills button:hover {
+  transform: translateY(-2px);
+  border: 1px solid rgb(94, 114, 152);
+}
+
+button.active {
+  background-color: #2563eb !important;
+  color: rgb(255, 254, 254) !important;
+}
+
+/* all-card */
+.all-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  margin: 25px 0 !important;
+}
+.all-card .hero-card {
+  flex: 1;
+  background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRCRM-VqdBKwAkj1nQoE4V7AV0uATy7P5eeees94BuQ9Kvu-XKup8DvG1i&s=10');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: auto;
+  min-width: 0;
+  color: white;
+  border-radius: 20px;
+  padding: 60px 35px;
+}
+.hero-card h2 {
+  font-size: 22px;
+  margin: 0 0 25px;
+}
+.hero-card h2 i {
+  margin-right: 8px;
+}
+.hero-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+.hero-card h1 {
+  font-size: 55px;
+  margin: 0;
+}
+.hero-card p {
+  margin: 0;
+  color: #ffffff;
+}
+.all-card .details {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* weather-summary */
+.weather-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+  color: #cbd5e1;
+}
+
+/* detail-item */
+.detail-item {
+  display: flex;
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 15px;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid rgb(186, 185, 185);
+  box-shadow: 0px 1px 1px 0px rgb(137, 134, 134);
+  transition: all 0.2s ease;
+}
+.detail-item:hover {
+  border: 1px solid rgb(53, 143, 239);
+  transform: translateY(-2px);
+}
+.detail-item img {
+  width: 60px;
+  padding: 10px;
+  background-color: rgb(233, 233, 225);
+  border-radius: 15px;
+}
+.detail-item span {
+  color: black;
+}
+.detail-item h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* hourly */
+.hourly {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 1px 1px 4px 1px rgb(137, 134, 134);
+  margin-top: 20px;
+}
+.hourly h3 {
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* hours-list */
+.hours-list {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* hour-box */
+.hour-box {
+  min-width: 82px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+.hour-box:hover {
+  background-color: #eff6ff;
+  transform: translateY(-2px);
+}
+.hour-box span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+}
+.hour-box img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+.hour-box strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* daily */
+.daily {
+  background-color: #ffffff;
+  box-shadow: 1px 3px 4px 1px rgb(137, 134, 134);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 2px;
+  margin-top: 20px;
+}
+.daily h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* day-row */
+.day-row {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: 45px 35px minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 14px 5px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.day-row:hover {
+  background-color: #edeeef;
+  border-radius: 10px;
+  transform: translateY(-2px);
+}
+.day-row span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.day-row img {
+  width: 35px;
+  height: 35px;
+}
+
+@media (max-width: 992px) {
+  .container {
+    padding: 0 15px;
+  }
+  .all-card {
+    grid-template-columns: 1fr;
+  }
+  .hero-card {
+    padding: 50px 30px;
+  }
+  .pills {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 576px) {
+  .weather-container {
+    padding: 0 10px;
+  }
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .controls input {
+    width: 100%;
+  }
+  .pills {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    max-width: 100%;
+  }
+  .pills button {
+    flex-shrink: 0;
+  }
+  .all-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .all-card .hero-card {
+    width: 100%;
+    padding: 30px 18px;
+  }
+  .hero-card h2 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+  .hero-card h1 {
+    font-size: 38px;
+  }
+  .hero-card img {
+    width: 65px;
+    height: 65px;
+  }
+  .weather-summary {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .all-card .details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .detail-item {
+    padding: 10px;
+    min-width: 0;
+  }
+  .detail-item h3 {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .hourly,
+  .daily {
+    padding: 12px;
+  }
+  .hours-list {
+    justify-content: flex-start;
+  }
+  .day-row {
+    grid-template-columns: 35px 30px minmax(0, 1fr);
+    gap: 6px;
+    font-size: 11px;
+  }
+  .day-row span:last-child {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 380px) {
+  .all-card .details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .detail-item {
+    padding: 10px;
+  }
+  .detail-item img {
+    width: 35px;
+  }
+  .hero-card h1 {
+    font-size: 35px;
+  }
+  .day-row {
+    font-size: 11px;
+  }
+}

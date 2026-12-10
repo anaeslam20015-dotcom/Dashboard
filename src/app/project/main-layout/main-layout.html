@@ -1,0 +1,42 @@
+<div class="layout">
+  <aside class="sidebar" [class.open]="isSidebarOpen()">
+    <div class="logo">
+      <h4>Dashboard</h4>
+      <button class="close-btn" (click)="toggleSidebar()">✕</button>
+    </div>
+    <nav>
+      @for (item of Title; track $index) {
+        <li>
+          <a [routerLink]="item.route" routerLinkActive="active" (click)="toggleSidebar()">
+            <i [class]="item.icon"></i>
+            <span>{{ item.name }}</span>
+          </a>
+        </li>
+      }
+    </nav>
+  </aside>
+  <div class="overlay" [class.show]="isSidebarOpen()" (click)="closeSidebar()"></div>
+  <div class="content" id="content">
+    <button class="menu-btn" (click)="toggleSidebar()">
+      <i class="pi pi-bars"></i>
+    </button>
+    <router-outlet />
+    <p-scrolltop
+      target="parent"
+      [threshold]="600"
+      behavior="smooth"
+      showTransitionOptions="0.2s"
+      hideTransitionOptions="0.4s"
+      [buttonProps]="{
+        severity: 'contrast',
+        rounded: true,
+        raised: true,
+        style: {
+          width: '45px',
+          height: '45px',
+          fontSize: '24px',
+        },
+      }"
+    />
+  </div>
+</div>
