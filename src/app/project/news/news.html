@@ -9,23 +9,16 @@
       <input pInputText type="text" placeholder="Search news..." [(ngModel)]="searchText" />
     </p-iconfield>
   </div>
-  <div class="pills mb-4">
-    @for (item of quickNews; track item) {
-      <button (click)="loadNews(item.value)" [class.active]="selectedNews === item.value">
-        {{ item.label }}
-      </button>
-    }
-  </div>
+
   @if (isLoading()) {
     <div class="d-grid justify-content-center">
-      <h4 class="my-2">Loading News...</h4>
-      <div class="bg-secondary p-2 w-50 rounded-3 ms-5 d-grid justify-content-center">
-        <p-progress-spinner
-          strokeWidth="10"
-          fill="transparent"
-          animationDuration=".8s"
-          [style]="{ width: '50px', height: '50px' }"
-        />
+      <h4 class="my-2">Loading news...</h4>
+      <div class="p-2 w-50 rounded-3 ms-5 d-grid justify-content-center">
+        <div
+          class="spinner-border text-primary"
+          role="status"
+          style="width: 50px; height: 50px; border-width: 5px"
+        ></div>
       </div>
     </div>
   } @else if (errorMessage()) {
@@ -35,6 +28,13 @@
     </div>
   } @else if (newsService) {
     <div>
+      <div class="pills mb-4">
+        @for (item of quickNews; track item) {
+          <button (click)="loadNews(item.value)" [class.active]="selectedNews === item.value">
+            {{ item.label }}
+          </button>
+        }
+      </div>
       <div class="cards mb-3">
         @for (item of filteredNews(); track item.article_id) {
           <div class="card">
@@ -49,7 +49,9 @@
             <h3 class="news-title px-3">{{ item.title }}</h3>
             <p class="news-description px-3">{{ item.description }}</p>
             <div class="local px-3">
-              <a [href]="item.link" target="_blank"> Read Full Article <i class="pi pi-arrow-up-right"></i></a>
+              <a [href]="item.link" target="_blank">
+                Read Full Article <i class="pi pi-arrow-up-right"></i
+              ></a>
               <div class="news-cate">
                 @for (category of item.category; track category) {
                   <span>{{ category }} </span>

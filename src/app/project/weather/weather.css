@@ -31,10 +31,11 @@
   height: 38px;
   border: 1px solid #e2e8f0;
   border-radius: 6px;
-  font-size: 13px;
-  color: #0f172a;
+  font-size: 14px;
+  color: #020202;
+  background-color: rgb(255, 255, 255);
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: 0.2s ease;
 }
 .controls input:hover {
   border-color: #b4b5b6;
