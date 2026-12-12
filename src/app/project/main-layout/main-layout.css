@@ -71,7 +71,15 @@ nav i {
   display: none;
 }
 
-/* Tablet */
+:host ::ng-deep .p-scrolltop {
+  background-color: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+  color: white !important;
+  width: 50px !important;
+  height: 50px !important;
+  font-size: 32px !important;
+}
+
 @media (max-width: 992px) {
   .sidebar {
     width: 75px;
@@ -92,7 +100,6 @@ nav i {
   }
 }
 
-/* Mobile */
 @media (max-width: 576px) {
   .sidebar {
     width: 240px;
