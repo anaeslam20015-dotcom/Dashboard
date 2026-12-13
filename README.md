@@ -1,5 +1,7 @@
 # Dashboard
 
+Live demo: https://dashboard-omega-two-25.vercel.app
+
 A five-page Angular dashboard that pulls live data from four public APIs: currency exchange rates, cryptocurrency markets, weather and news. Built to practise modern Angular: standalone components, signals, lazy-loaded routes and third-party data grids.
 
 ## Pages
