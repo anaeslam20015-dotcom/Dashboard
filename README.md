@@ -1,59 +1,42 @@
 # Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+A five-page Angular dashboard that pulls live data from four public APIs: currency exchange rates, cryptocurrency markets, weather and news. Built to practise modern Angular: standalone components, signals, lazy-loaded routes and third-party data grids.
 
-## Development server
+## Pages
 
-To start a local development server, run:
+- **Overview** - one screen with the USD/EGP rate and a swap toggle, Bitcoin price and 24h change, Cairo weather, the top 4 coins, key exchange rates and the latest headlines, all requested in parallel with RxJS forkJoin.
+- **Markets** - a currency converter plus an AG Grid table of 166 currencies with flag cell renderers, search, sorting and pagination.
+- **Crypto** - top gainer, top loser and 24h volume cards, plus an AG Grid of the top 250 coins with custom renderers: coin logos, 7-day SVG sparklines and a volume to market-cap ratio column with colour thresholds.
+- **Weather** - city search with quick-city shortcuts, current conditions, feels-like, humidity, wind and UV tiles, an hourly strip and a 3-day forecast.
+- **News** - nine category filters, a card grid with images and source icons, client-side search and show-more pagination.
 
-```bash
-ng serve
-```
+## Tech stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 22: standalone components, signals and computed, the new control flow, lazy routes with titles
+- TypeScript and RxJS (forkJoin, catchError, map)
+- PrimeNG 22, AG Grid 36, Bootstrap 5
+- A typed service layer per feature, with interfaces for every API response
 
-## Code scaffolding
+## APIs
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Source | Used for |
+|---|---|
+| open.er-api.com | exchange rates |
+| CoinGecko | crypto markets and sparklines |
+| WeatherAPI | weather and forecast |
+| NewsData.io | headlines |
 
-```bash
-ng generate component component-name
-```
+## Getting started
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+npm install
+npm start
+npm run build
 
-```bash
-ng generate --help
-```
+The app runs at http://localhost:4200.
 
-## Building
+## What I would improve next
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Per-widget error states with a retry button, so one failing API does not empty the whole page
+- Caching responses with a short TTL to stay inside the free-tier rate limits
+- Unit tests for the services with HttpTestingController
+- Moving the API keys behind a serverless proxy
